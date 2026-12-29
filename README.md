@@ -2,13 +2,18 @@
 
 I fine-tuned `t5-small` on the SAMSum chat dataset and built a small FastAPI app around it. Paste a conversation into the page and it returns a short summary.
 
+## Demo
+
+![Web app showing a generated summary](screenshots/app.png)
+
+
 ## Project Structure
 
 ```
 .
 ├── app.py                  # FastAPI backend and inference
 ├── index.html              # Web interface
-├── test_summarizer.ipynb   # Data preparation, training and testing
+├── text_summarizer.ipynb   # Data preparation, training and testing
 └── saved_summary_model/    # Fine-tuned model and tokenizer (created by the notebook)
 ```
 
@@ -27,7 +32,7 @@ pip install torch transformers sentencepiece accelerate pandas fastapi uvicorn j
 Skip this step if you already have the `saved_summary_model/` folder.
 
 1. Download the SAMSum dataset and place `samsum-train.csv` and `samsum-validation.csv` in the project folder.
-2. Run all cells in `test_summarizer.ipynb`. The model is saved to `./saved_summary_model`.
+2. Run all cells in `text_summarizer.ipynb`. The model is saved to `./saved_summary_model`.
 
 A GPU is recommended.
 
@@ -69,6 +74,10 @@ Response format:
 | Max summary length | 150 tokens |
 
 In the recorded run, training took about 29 minutes on a CUDA GPU (3,000 steps), with an average training loss of 0.91.
+
+
+![Training and validation loss per epoch](screenshots/training_loss.png)
+
 
 ### Preprocessing
 
